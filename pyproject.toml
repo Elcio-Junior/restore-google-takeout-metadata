@@ -9,7 +9,7 @@ description = "Restore date, GPS and description from Google Takeout .json files
 readme = "README.md"
 license = { file = "LICENSE" }
 authors = [{ name = "Elcio Júnior" }]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = []
 keywords = ["google-photos", "google-takeout", "exif", "exiftool", "metadata", "photos"]
 classifiers = [

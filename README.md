@@ -3,7 +3,7 @@
 **Restaura a data, a localização e a descrição das suas fotos e vídeos exportados do Google Fotos.**
 **Restores the date, location and description of photos and videos exported from Google Photos.**
 
-![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)
 ![ExifTool](https://img.shields.io/badge/Powered%20by-ExifTool-orange)
@@ -76,7 +76,7 @@ lugar certos.
 
 ### Requisitos
 
-1. **Python 3.9 ou mais novo**, com Tkinter (já incluído no instalador oficial do Python para Windows e macOS).
+1. **Python 3.10 ou mais novo**, com Tkinter (já incluído no instalador oficial do Python para Windows e macOS).
    No Linux: `sudo apt install python3-tk`.
 2. **ExifTool**, de Phil Harvey: baixe em **[exiftool.org](https://exiftool.org)**.
    - **Windows:** extraia o pacote *Windows Executable* e coloque o `exiftool.exe` e a pasta
@@ -232,7 +232,7 @@ its `.json` and **writes the metadata back into the file itself** using
 
 ### Requirements
 
-1. **Python 3.9 or newer**, with Tkinter (included in the official Python installer for Windows and macOS).
+1. **Python 3.10 or newer**, with Tkinter (included in the official Python installer for Windows and macOS).
    On Linux: `sudo apt install python3-tk`.
 2. **ExifTool** by Phil Harvey: download it from **[exiftool.org](https://exiftool.org)**.
    - **Windows:** extract the *Windows Executable* package and put `exiftool.exe` and the
