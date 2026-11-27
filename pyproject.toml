@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "restore-google-takeout-metadata"
+dynamic = ["version"]
+description = "Restore date, GPS and description from Google Takeout .json files into your photos and videos (ExifTool + GUI)."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Elcio Júnior" }]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["google-photos", "google-takeout", "exif", "exiftool", "metadata", "photos"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: X11 Applications",
+    "Environment :: Win32 (MS Windows)",
+    "Topic :: Multimedia :: Graphics",
+]
+
+[project.urls]
+Homepage = "https://github.com/Elcio-Junior/restore-google-takeout-metadata"
+
+[project.gui-scripts]
+restore-google-takeout-metadata = "takeout_restore.gui.app:main"
+
+[tool.setuptools]
+packages = ["takeout_restore", "takeout_restore.gui"]
+
+[tool.setuptools.package-data]
+takeout_restore = ["locales/*.json"]
+
+[tool.setuptools.dynamic]
+version = { attr = "takeout_restore.__version__" }

@@ -12,6 +12,9 @@ README.txt
 # (photo names and paths from your computer: never publish these)
 # ------------------------------------------------------------------
 logs/
+takeout_progress.json
+takeout_settings.json
+# names used by older versions
 progresso_takeout.json
 config_takeout.json
 relatorio_takeout.txt
@@ -23,6 +26,9 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+build/
+dist/
+*.egg-info/
 
 # ------------------------------------------------------------------
 # Operating system / editors

@@ -7,6 +7,7 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)
 ![ExifTool](https://img.shields.io/badge/Powered%20by-ExifTool-orange)
+[![CI](https://github.com/Elcio-Junior/restore-google-takeout-metadata/actions/workflows/ci.yml/badge.svg)](https://github.com/Elcio-Junior/restore-google-takeout-metadata/actions/workflows/ci.yml)
 
 🇧🇷 [Português](#-português) · 🇺🇸 [English](#-english)
 
@@ -87,8 +88,9 @@ lugar certos.
 Não há dependências Python extras: só a biblioteca padrão.
 
 ```
-sua-pasta/
+restore-google-takeout-metadata/
 ├── restore_google_takeout_metadata.py
+├── takeout_restore/
 ├── exiftool.exe          ← Windows
 └── exiftool_files/       ← Windows
 ```
@@ -96,10 +98,11 @@ sua-pasta/
 ### Como usar
 
 1. No Google Takeout, exporte o **Google Fotos** e **extraia todos os `.zip`** na mesma pasta.
-2. Execute:
+2. Baixe este repositório (*Code → Download ZIP* ou `git clone`) e execute:
    ```bash
    python restore_google_takeout_metadata.py
    ```
+   Também funciona com `python -m takeout_restore`.
 3. Em **Pasta do Takeout**, escolha a pasta extraída e clique em **1. Analisar**.
    Nada é alterado nesta etapa.
 4. Confira a tabela. Depois, selecione pastas e clique em **2. Processar selecionadas**, ou use
@@ -131,11 +134,39 @@ sua-pasta/
 | Arquivo | Conteúdo |
 |---|---|
 | `logs/` | um log por execução, com o resultado de cada arquivo |
-| `progresso_takeout.json` | pastas já concluídas, para retomar depois |
-| `config_takeout.json` | idioma escolhido |
+| `takeout_progress.json` | pastas já concluídas, para retomar depois |
+| `takeout_settings.json` | idioma escolhido |
 
 > 🔒 Esses arquivos contêm **nomes das suas fotos e caminhos do seu computador**. Eles já estão no
 > `.gitignore`. Não os compartilhe.
+
+### Estrutura do projeto
+
+```
+restore_google_takeout_metadata.py   lançador
+takeout_restore/
+├── config.py        caminhos, extensões suportadas e limites
+├── models.py        FolderJob e códigos de status/resultado
+├── i18n.py          traduções (carrega locales/*.json)
+├── locales/         pt.json, en.json
+├── exiftool.py      processos do ExifTool mantidos abertos (-stay_open) e o pool
+├── matching.py      liga cada foto/vídeo ao seu .json
+├── metadata.py      monta os argumentos do ExifTool e processa um arquivo
+├── processor.py     processamento em segundo plano, com pausa e parada
+├── settings.py      log, progresso salvo e preferências
+└── gui/             interface Tkinter (janela principal e diálogo de fechamento)
+tools/check_project.py   verificações rodadas pela CI
+```
+
+O núcleo (tudo fora de `gui/`) não depende de Tkinter e pode ser reaproveitado em outros programas.
+
+### Como adicionar um idioma
+
+1. Copie `takeout_restore/locales/en.json` para `takeout_restore/locales/<código>.json` (por exemplo, `es.json`).
+2. Traduza os valores, mantendo os `{marcadores}`, e altere `language_name`.
+3. Rode `python tools/check_project.py` para conferir se nenhuma chave ou marcador ficou faltando.
+
+O novo idioma aparece automaticamente na caixa de seleção.
 
 ---
 
@@ -213,8 +244,9 @@ its `.json` and **writes the metadata back into the file itself** using
 There are no extra Python dependencies: only the standard library.
 
 ```
-your-folder/
+restore-google-takeout-metadata/
 ├── restore_google_takeout_metadata.py
+├── takeout_restore/
 ├── exiftool.exe          ← Windows
 └── exiftool_files/       ← Windows
 ```
@@ -222,10 +254,11 @@ your-folder/
 ### How to use
 
 1. In Google Takeout, export **Google Photos** and **extract every `.zip`** into the same folder.
-2. Run:
+2. Download this repository (*Code → Download ZIP* or `git clone`) and run:
    ```bash
    python restore_google_takeout_metadata.py
    ```
+   `python -m takeout_restore` also works.
 3. In **Takeout folder**, pick the extracted folder and click **1. Analyze**.
    Nothing is changed at this step.
 4. Review the table. Then select folders and click **2. Process selected**, or use
@@ -259,11 +292,39 @@ The interface language follows your system on first launch and can be changed in
 | File | Contents |
 |---|---|
 | `logs/` | one log per run, with the result for each file |
-| `progresso_takeout.json` | folders already done, to resume later |
-| `config_takeout.json` | chosen language |
+| `takeout_progress.json` | folders already done, to resume later |
+| `takeout_settings.json` | chosen language |
 
 > 🔒 These files contain **your photo names and paths on your computer**. They are already in
 > `.gitignore`. Do not share them.
+
+### Project structure
+
+```
+restore_google_takeout_metadata.py   launcher
+takeout_restore/
+├── config.py        paths, supported extensions and limits
+├── models.py        FolderJob and status/result codes
+├── i18n.py          translations (loads locales/*.json)
+├── locales/         pt.json, en.json
+├── exiftool.py      long-running ExifTool processes (-stay_open) and the pool
+├── matching.py      links every photo/video to its .json
+├── metadata.py      builds the ExifTool arguments and processes one file
+├── processor.py     background processing, with pause and stop
+├── settings.py      log, saved progress and preferences
+└── gui/             Tkinter interface (main window and close dialog)
+tools/check_project.py   checks run by CI
+```
+
+The core (everything outside `gui/`) does not depend on Tkinter and can be reused by other programs.
+
+### Adding a language
+
+1. Copy `takeout_restore/locales/en.json` to `takeout_restore/locales/<code>.json` (for example, `es.json`).
+2. Translate the values, keeping the `{placeholders}`, and change `language_name`.
+3. Run `python tools/check_project.py` to make sure no key or placeholder is missing.
+
+The new language shows up in the language box automatically.
 
 ---
 
