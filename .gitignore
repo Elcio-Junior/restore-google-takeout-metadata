@@ -1,0 +1,34 @@
+# ------------------------------------------------------------------
+# ExifTool (third-party software, download from https://exiftool.org)
+# ------------------------------------------------------------------
+exiftool.exe
+exiftool
+exiftool(-k).exe
+exiftool_files/
+README.txt
+
+# ------------------------------------------------------------------
+# Personal data generated while using the tool
+# (photo names and paths from your computer: never publish these)
+# ------------------------------------------------------------------
+logs/
+progresso_takeout.json
+config_takeout.json
+relatorio_takeout.txt
+
+# ------------------------------------------------------------------
+# Python
+# ------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ------------------------------------------------------------------
+# Operating system / editors
+# ------------------------------------------------------------------
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
